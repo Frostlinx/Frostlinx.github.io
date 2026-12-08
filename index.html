@@ -424,6 +424,45 @@ table.imgtable, table.imgtable td {
     background-color: #f8f4fc;
 }
 
+.reports {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.reports li {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    align-items: center;
+    gap: 10px 12px;
+    margin: 0;
+    padding: 12px 10px;
+    line-height: 1.4;
+}
+
+.reports li + li { border-top: 1px solid #ede7f1; }
+.reports li:hover { background: #faf8fc; }
+.reports img { width: 30px; height: 30px; object-fit: contain; grid-row: 1 / -1; }
+.reports .report-pair { grid-template-rows: auto auto; }
+.reports .report-row {
+    display: grid;
+    grid-template-columns: 200px 1fr 250px;
+    align-items: baseline;
+    gap: 4px 12px;
+}
+.reports .report-date { color: #726779; font-size: 14px; white-space: nowrap; }
+.reports .report-links { display: flex; flex-wrap: wrap; gap: 0 8px; color: #6b4f8a; }
+.reports a { white-space: nowrap; }
+@media (max-width: 820px) {
+    .reports .report-row { grid-template-columns: auto 1fr; }
+    .reports .report-links { grid-column: 1 / -1; }
+}
+@media (max-width: 530px) {
+    .reports li { padding: 12px 0; gap: 12px 6px; }
+    .reports img { align-self: start; }
+    .reports .report-row { grid-template-columns: 1fr; }
+}
+
 .smaller-image {
     width: 20%;
 }
@@ -775,7 +814,7 @@ div[style*="overflow: auto"] {
 		</td>
 		<td>
 			<p><b>Socratic-Geo: Synthetic Data Generation and Geometric Reasoning via Multi-Agent Interaction</b></p>
-			<p><b>Zhengbo Jiao</b>*, Shaobo Wang*, Zifan Zhang, Wei Wang, Bing Zhao, Hu Wei†, Linfeng Zhang†</p>
+			<p><b>Zhengbo Jiao</b>, Shaobo Wang, Zifan Zhang, Wei Wang, Bing Zhao, Hu Wei†, Linfeng Zhang†</p>
 			<em>Accepted by <b>CVPR 2026</b>. arXiv preprint arXiv:2602.03414.</em>
 			<p> [<a href="https://arxiv.org/pdf/2602.03414">arXiv</a>]</p>
 		</td>
@@ -932,6 +971,52 @@ div[style*="overflow: auto"] {
 	<tr><td colspan="2">&nbsp;</td></tr>
 </table>
 
+<h2 id="tech-reports">Technical Reports &amp; Blog Posts</h2>
+<ul class="reports" aria-labelledby="tech-reports">
+    <li class="report-pair">
+        <img src="minimax-icon.svg" alt="">
+        <div class="report-row">
+            <b>MiniMax M4</b>
+            <time class="report-date" datetime="2026-12">Dec 2026</time>
+            <span class="report-links">
+                <a href="https://arxiv.org/pdf/2612.11484" aria-label="MiniMax M4 technical report PDF">[Tech Report]</a>
+                <a href="https://github.com/MiniMax-AI/MiniMax-M4" aria-label="MiniMax M4 on GitHub">[GitHub]</a>
+            </span>
+        </div>
+        <div class="report-row">
+            <b>MiniMax M3.1 Flash</b>
+            <time class="report-date" datetime="2026-10">Oct 2026</time>
+            <span class="report-links">
+                <a href="https://www.minimax.io/blog/minimax-m31f" aria-label="MiniMax M3.1 Flash blog">[Blog]</a>
+                <a href="https://huggingface.co/MiniMaxAI/MiniMax-M3.1-Flash" aria-label="MiniMax M3.1 Flash model card">[Model Card]</a>
+            </span>
+        </div>
+    </li>
+    <li>
+        <img src="hunyuan.png" alt="">
+        <div class="report-row">
+            <b>Tencent Hy3</b>
+            <time class="report-date" datetime="2026-07">Jul 2026</time>
+            <span class="report-links">
+                <a href="https://www.tencent.com/en-us/articles/2202386.html" aria-label="Tencent Hy3 release blog">[Blog]</a>
+                <a href="https://huggingface.co/tencent/Hy3" aria-label="Tencent Hy3 model card">[Model Card]</a>
+                <a href="https://github.com/Tencent-Hunyuan/Hy3" aria-label="Tencent Hy3 on GitHub">[GitHub]</a>
+            </span>
+        </div>
+    </li>
+    <li>
+        <img src="qwen.png" alt="">
+        <div class="report-row">
+            <b>Qwen3.5–3.7</b>
+            <time class="report-date" datetime="2026-02">Feb 2026</time>
+            <span class="report-links">
+                <a href="https://qwen.ai/blog?id=qwen3.5" aria-label="Qwen3.5 blog">[Blog]</a>
+                <a href="https://huggingface.co/Qwen/Qwen3.5-397B-A17B" aria-label="Qwen3.5-397B-A17B model card">[Model Card]</a>
+            </span>
+        </div>
+    </li>
+</ul>
+
 <h2>Open-Source Projects</h2>
 <table id="tbPublications" width="100%">
 	<tbody>
@@ -942,6 +1027,7 @@ div[style*="overflow: auto"] {
 			<td>
 				<p><b>Innovator-VL: Scientific Multimodal LLM with High Data Efficiency</b></p>
 				<p>Innovator Team</p>
+				<em>Contributor.</em>
 				<p> [<a href="https://github.com/InnovatorLab/Innovator-VL">GitHub</a>] [<a href="https://huggingface.co/InnovatorLab">HuggingFace</a>]</p>
 			</td>
 		</tr>
